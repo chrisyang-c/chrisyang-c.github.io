@@ -25,7 +25,7 @@
 先當使用者，用別人訓練好的模型辨識照片，看它在哪裡會出錯；再當設計者，從最小的零件——3×3 濾鏡——開始理解 CNN 在做什麼。</p></section><section class="step" id="method"><h2><span class="n">2</span>方法重點</h2><ul>
 <li><strong>卷積濾鏡</strong>：一個 3×3 的數字格子在圖上滑動，算加權和。九個數字加起來接近 0 的在「找變化」（邊緣），接近 1 的會「保留原樣」（模糊、銳利）。</li>
 <li><strong>層層堆疊</strong>：第一層抓邊緣，後面的層把邊緣組合成形狀、再組合成物件。</li>
-<li><strong>遷移學習</strong>：MobileNetV2 已經用 ImageNet 1000 類訓練好，直接拿來辨識，看前三名猜測與信心。</li>
+<li><strong>預訓練模型</strong>：MobileNetV2 已經用 ImageNet 1000 類訓練好，我直接拿來辨識（沒有再訓練），看前三名猜測與信心。</li>
 </ul></section><section class="step" id="record"><h2><span class="n">3</span>實作紀錄</h2><ul>
 <li>辨識 5 張圖：內建的咖啡、貓，自己上傳的香蕉、鍵盤，以及一張故意變焦模糊的鍵盤。</li>
 <li>濾鏡任務卡 A–E：垂直線、水平線、模糊、銳利、自由發揮；我自己設計了 Sobel 垂直邊緣濾鏡 <code>[[-1,0,1],[-2,0,2],[-1,0,1]]</code>。</li>
