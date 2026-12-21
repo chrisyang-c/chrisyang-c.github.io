@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首頁｜楊震岳 Machine Learning Portfolio</title>
+<meta name="description" content="楊震岳｜輔仁大學 機器學習課程作品集：分類、集成學習、類神經網路、CNN、時間序列。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html">楊震岳<small>Machine Learning Portfolio</small></a>
+<nav class="nav" aria-label="主選單"><a href="index.html" aria-current="page">首頁</a><a href="index.html#units">單元作品</a><a href="resume.html">電子履歷</a><a href="https://github.com/chrisyang-c">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<p class="eyebrow">Machine Learning Portfolio</p>
+<h1>楊震岳 的機器學習作品集</h1>
+<p class="lead">輔仁大學 企業管理學系大四。這裡整理我在「機器學習」課程中完成的每個單元：從問題定義、資料處理、建模到驗證，
+每一頁都附上可以重跑的程式與完整結果。</p>
+<ul class="facts">
+<li><b>機器學習 DTG0013027</b>跨領域學院｜115 學年度第 1 學期</li>
+<li><b>五位教師共授</b>蔡嘉仁、盧宏益、游鎮瑋、龔一鴻、吳周駿老師</li>
+<li><b>6 個單元作品</b>R × 4、Python（Colab）× 2</li>
+<li><b>所有程式公開</b><a href="https://github.com/chrisyang-c">github.com/chrisyang-c</a></li>
+</ul>
+</section>
+
+<section id="goals">
+<h2>學習目標</h2>
+<div class="goals"><div class="goal"><b>懂問題</b><p>把生活、教育或健康情境轉成機器學習任務：要預測什麼、錯誤的代價是什麼。</p></div><div class="goal"><b>懂資料</b><p>分清特徵 X、目標 Y，用訓練／驗證／測試切分，避免資料洩漏。</p></div><div class="goal"><b>懂模型</b><p>說得出監督式、集成方法、類神經網路與時間序列模型的差異與假設。</p></div><div class="goal"><b>懂驗證</b><p>用多個指標和基準模型判斷模型是不是真的可用，而不只看一個分數。</p></div><div class="goal"><b>懂展示</b><p>用 GitHub 留下可重現的程式與紀錄，整理成外部讀者看得懂的作品。</p></div></div>
+</section>
+
+<section id="units">
+<h2>單元作品（依時間）</h2>
+<p class="caption">每個作品頁都用同一個結構：問題背景 → 方法重點 → 實作紀錄 → 結果解讀 → 反思修正。</p>
+<ol class="timeline"><li><a class="card" href="units/midterm-lda-svm.html">
+<img src="assets/img/midterm/03_model_comparison.png" alt="乳癌良性與惡性分類：LDA、QDA 與 SVM 代表圖" loading="lazy">
+<div><p class="meta">2026/10/20｜期中作業</p><h3>乳癌良性與惡性分類：LDA、QDA 與 SVM</h3><p>用細胞核影像特徵判斷腫塊良惡性，比較四種分類器，重點放在「漏判惡性」的代價。</p>
+<p class="key">重點：四個模型正確率都是 98.26%，但錯誤型態不同。</p>
+<ul class="tags"><li>R</li><li>PCA</li><li>LDA / QDA</li><li>SVM</li><li>分類評估</li></ul></div></a></li><li><a class="card" href="units/git-github.html">
+<img src="assets/img/git/01_commit_history.jpg" alt="Git 與 GitHub 版本控制 代表圖" loading="lazy">
+<div><p class="meta">2026/11/09｜單元作業</p><h3>Git 與 GitHub 版本控制</h3><p>用指令完成 commit、reset、push、clone、pull 的完整流程，建立之後所有作業的版本紀錄習慣。</p>
+<p class="key">重點：之後每份作業都是一個有完整 commit 紀錄的 repo。</p>
+<ul class="tags"><li>Git</li><li>GitHub</li><li>版本控制</li><li>命令列</li></ul></div></a></li><li><a class="card" href="units/ensemble-learning.html">
+<img src="assets/img/ensemble/04_obs_vs_pred.png" alt="集成學習：隨機森林與 XGBoost 預測球員薪資 代表圖" loading="lazy">
+<div><p class="meta">2026/11/23｜單元作業</p><h3>集成學習：隨機森林與 XGBoost 預測球員薪資</h3><p>用 263 位 MLB 球員的打擊數據預測年薪（取 log），比較單一決策樹、Bagging 與 Boosting。</p>
+<p class="key">重點：兩種集成方法都明顯勝過單一決策樹（R² 0.70 → 0.77）。</p>
+<ul class="tags"><li>R</li><li>決策樹</li><li>Random Forest</li><li>XGBoost</li><li>迴歸</li></ul></div></a></li><li><a class="card" href="units/ann-diabetes.html">
+<img src="assets/img/ann/07_observed_vs_predicted.png" alt="類神經網路：糖尿病病程預測，ANN vs. 線性迴歸 代表圖" loading="lazy">
+<div><p class="meta">2026/11/23｜單元作業</p><h3>類神經網路：糖尿病病程預測，ANN vs. 線性迴歸</h3><p>442 位個案、10 個變數，用 Train / Validation / Test 三段切分，公平比較 ANN 與線性迴歸。</p>
+<p class="key">重點：這份資料上，ANN 沒有贏過線性迴歸。</p>
+<ul class="tags"><li>R</li><li>nnet</li><li>ANN</li><li>選模</li><li>過度配適</li></ul></div></a></li><li><a class="card" href="units/cnn.html">
+<img src="assets/img/cnn/03_learned_filters.jpg" alt="CNN 卷積神經網路：物品辨識、濾鏡設計與迷你訓練 代表圖" loading="lazy">
+<div><p class="meta">2026/12/14｜單元作業</p><h3>CNN 卷積神經網路：物品辨識、濾鏡設計與迷你訓練</h3><p>先用現成的 MobileNetV2 辨識照片，再自己設計 3×3 濾鏡，最後親手訓練一個小 CNN 並做對照實驗。</p>
+<p class="key">重點：AI 在跟訓練資料相似的圖上才可靠：換成真實照片，鞋子被判成包包 100%。</p>
+<ul class="tags"><li>Python</li><li>Colab</li><li>TensorFlow / Keras</li><li>CNN</li><li>Fashion-MNIST</li></ul></div></a></li><li><a class="card" href="units/timeseries-vs-rnn.html">
+<img src="assets/img/timeseries/04_compare.png" alt="傳統時間序列 vs. RNN：CO₂ 五年預測的公平對決 代表圖" loading="lazy">
+<div><p class="meta">2026/12/21｜單元作業</p><h3>傳統時間序列 vs. RNN：CO₂ 五年預測的公平對決</h3><p>同一份資料、同一個 60 個月測試期，比較三種基準、SARIMA 與 LSTM。</p>
+<p class="key">重點：這份資料上 SARIMA 勝出：RMSE 0.945，LSTM 1.731。</p>
+<ul class="tags"><li>Python</li><li>Colab</li><li>statsmodels</li><li>SARIMA</li><li>LSTM</li></ul></div></a></li></ol>
+</section>
+
+<section id="takeaways">
+<h2>這學期最重要的三件事</h2>
+<div class="goals">
+<div class="goal"><b>先建基準，再談複雜模型</b><p>線性迴歸贏了 ANN、SARIMA 贏了 LSTM。簡單方法能解決的，就不需要複雜方法；沒有基準，就不知道複雜模型到底好了多少。</p></div>
+<div class="goal"><b>公平比較：測試集只用一次</b><p>前處理參數、選模、調參都只在訓練（或驗證）資料上做。每個作業我都寫清楚怎麼切分，以及怎麼避免資料洩漏。</p></div>
+<div class="goal"><b>一個數字不夠</b><p>期中四個模型正確率都是 98.26%，錯法卻不同。要同時看多個指標、想清楚哪種錯誤比較嚴重，並誠實寫出限制。</p></div>
+</div>
+</section>
+
+<section>
+<h2>關於我</h2>
+<p>完整的技能摘要與每項能力對應的作品，請看<a href="resume.html">電子履歷</a>。</p>
+</section>
+</main>
+<footer><div class="wrap">
+© 2026 楊震岳（Chris Yang）｜輔仁大學 跨領域學院「機器學習」115-1 學期作品集｜
+所有資料皆為公開或課程提供的資料集，不含個人可識別資料。程式與完整結果請見各單元的 GitHub repo。
+</div></footer>
+</body>
+</html>

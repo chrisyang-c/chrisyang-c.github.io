@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乳癌良性與惡性分類：LDA、QDA 與 SVM｜楊震岳 Machine Learning Portfolio</title>
+<meta name="description" content="楊震岳｜輔仁大學 機器學習課程作品集：分類、集成學習、類神經網路、CNN、時間序列。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">楊震岳<small>Machine Learning Portfolio</small></a>
+<nav class="nav" aria-label="主選單"><a href="../index.html">首頁</a><a href="../index.html#units" aria-current="page">單元作品</a><a href="../resume.html">電子履歷</a><a href="https://github.com/chrisyang-c">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">首頁</a> › <a href="../index.html#units">單元作品</a> › 期中作業</p>
+<div class="unit-head">
+<p class="eyebrow">2026/10/20｜期中作業</p>
+<h1>乳癌良性與惡性分類：LDA、QDA 與 SVM</h1>
+<p class="lead">用細胞核影像特徵判斷腫塊良惡性，比較四種分類器，重點放在「漏判惡性」的代價。</p>
+<ul class="links"><li><a class="primary" href="https://github.com/chrisyang-c/LDA-SVM-Breast-Cancer">GitHub repo：LDA-SVM-Breast-Cancer</a></li><li><a href="https://github.com/chrisyang-c/LDA-SVM-Breast-Cancer/blob/main/412383072_%E6%A5%8A%E9%9C%87%E5%B2%B3_%E4%B9%B3%E7%99%8C%E5%88%86%E9%A1%9E%E6%9C%9F%E4%B8%AD%E5%A0%B1%E5%91%8A.pdf">期中書面報告 PDF</a></li><li><a href="https://github.com/chrisyang-c/LDA-SVM-Breast-Cancer/blob/main/01_analysis_LDA_QDA_SVM.R">主程式 R</a></li><li><a href="https://github.com/chrisyang-c/LDA-SVM-Breast-Cancer/tree/main/results">結果資料夾</a></li></ul>
+<nav class="toc" aria-label="本頁段落"><a href="#bg">1. 問題背景</a><a href="#method">2. 方法重點</a><a href="#record">3. 實作紀錄</a><a href="#result">4. 結果解讀</a><a href="#reflect">5. 反思修正</a></nav>
+</div>
+<section class="step" id="bg"><h2><span class="n">1</span>問題背景</h2><p>乳房腫塊的細胞核影像可以量化成半徑、紋理、凹陷程度等 30 項特徵。這個單元要回答：只靠這些數字，能不能分辨良性（B）和惡性（M）？
+又因為「惡性被判成良性」可能讓需要追蹤的人被忽略，我把<strong>惡性設為陽性</strong>，除了正確率也看敏感度。</p>
+<p>資料是課程提供的 WDBC（Breast Cancer Wisconsin, Diagnostic）：569 筆、30 個連續特徵，良性 357、惡性 212，沒有缺失值，也沒有病患識別碼。</p></section><section class="step" id="method"><h2><span class="n">2</span>方法重點</h2><ul>
+<li><strong>PCA 降維</strong>：30 個特徵彼此高度相關（mean_radius 與 mean_perimeter 的 r = 0.9979），先標準化再取前 5 個主成分（累積解釋 84.54%）。</li>
+<li><strong>LDA</strong>：假設兩類共用同一個共變異數矩陣，分界是直線（超平面）。</li>
+<li><strong>QDA</strong>：兩類各自估計共變異數，分界可以彎曲，但要估的參數比較多。</li>
+<li><strong>SVM</strong>：Linear 核找最大間隔的直線；RBF 核可以描述非線性分界。</li>
+</ul>
+<p>關鍵原則：<strong>先切分，再估計前處理參數</strong>。PCA 的平均數、標準差和方向都只用訓練集估計，測試集沿用，避免資料洩漏。</p></section><section class="step" id="record"><h2><span class="n">3</span>實作紀錄</h2><ul>
+<li>分層切分：<code>set.seed(20261018)</code>，B、M 各抽 80% → 訓練 454 筆、測試 115 筆。</li>
+<li>四個模型共用同一份 5 個主成分；SVM 參數沿用範例（linear cost = 1；RBF cost = 1、gamma = 0.2），<strong>沒有用測試集調參</strong>。</li>
+<li>程式最後用 <code>stopifnot</code> 自動檢查：訓練與測試沒有重疊、混淆矩陣總數等於 115、PCA 參數確實來自訓練集。</li>
+<li>環境：R 4.6.1、MASS 7.3-65、e1071 1.7-17。</li>
+</ul><div class="figs"><figure><img src="../assets/img/midterm/01_feature_distributions.png" alt="圖 1　訓練集中平均半徑與平均凹陷程度的組別分布：惡性較大，但分布仍重疊。" loading="lazy"><figcaption>圖 1　訓練集中平均半徑與平均凹陷程度的組別分布：惡性較大，但分布仍重疊。</figcaption></figure><figure><img src="../assets/img/midterm/02_pca_projection.png" alt="圖 2　訓練樣本投影到前兩個主成分（合計 63.08% 變異），兩類大致可分。" loading="lazy"><figcaption>圖 2　訓練樣本投影到前兩個主成分（合計 63.08% 變異），兩類大致可分。</figcaption></figure></div></section><section class="step" id="result"><h2><span class="n">4</span>結果解讀</h2><div class="table-scroll"><table><thead><tr><th class="">模型</th><th class="num">Accuracy</th><th class="num">Sensitivity</th><th class="num">Specificity</th><th class="num">F1</th><th class="num">漏判 FN</th><th class="num">誤報 FP</th></tr></thead><tbody><tr><td class="">LDA</td><td class="num">98.26%</td><td class="num">95.35%</td><td class="num">100.00%</td><td class="num">97.62%</td><td class="num">2</td><td class="num">0</td></tr><tr class="best"><td class="">QDA</td><td class="num">98.26%</td><td class="num">97.67%</td><td class="num">98.61%</td><td class="num">97.67%</td><td class="num">1</td><td class="num">1</td></tr><tr class="best"><td class="">Linear SVM</td><td class="num">98.26%</td><td class="num">97.67%</td><td class="num">98.61%</td><td class="num">97.67%</td><td class="num">1</td><td class="num">1</td></tr><tr><td class="">RBF-SVM</td><td class="num">98.26%</td><td class="num">95.35%</td><td class="num">100.00%</td><td class="num">97.62%</td><td class="num">2</td><td class="num">0</td></tr></tbody></table></div><p class="caption">115 筆獨立測試集，M（惡性）為陽性。資料來源：<code>results/model_metrics.csv</code>。</p><figure><img src="../assets/img/midterm/03_model_comparison.png" alt="圖 3　四個模型在同一份測試集上的五項指標。" loading="lazy"><figcaption>圖 3　四個模型在同一份測試集上的五項指標。</figcaption></figure><p>四個模型都答對 113/115 筆，<strong>正確率完全一樣，但錯法不一樣</strong>：LDA 和 RBF-SVM 的兩筆錯誤都是把惡性判成良性；
+QDA 和 Linear SVM 則是一筆漏判、一筆誤報。如果是篩檢情境，後兩者比較值得進一步驗證。</p>
+<p>不過差距只有一筆惡性樣本——測試集裡惡性只有 43 筆，多判對一筆敏感度就變動 2.33 個百分點，不能就此說哪個模型「比較好」。</p></section><section class="step" id="reflect"><h2><span class="n">5</span>反思修正</h2><ul>
+<li><strong>正確率不是唯一答案</strong>：同樣 98.26%，漏判兩筆和漏判一筆的意義完全不同，要先想清楚哪一種錯誤比較嚴重。</li>
+<li><strong>QDA 和共線性</strong>：30 維時每類要估 465 個共變異數參數，條件數高達十萬級；降到 5 維後只要 15 個參數，條件數降到 10 以下，QDA 才算穩定。</li>
+<li><strong>限制</strong>：只做一次固定切分；資料的惡性比例（37%）也不是一般篩檢族群的盛行率。</li>
+<li><strong>下一步</strong>：在訓練集內用交叉驗證調 cost、gamma、PCA 維度，每一折都重新估計前處理，最後才用測試集評估一次。</li>
+</ul></section>
+<nav class="pager" aria-label="上下一個單元"><span></span><a href="git-github.html">Git 與 GitHub 版本控制 →</a></nav>
+</main>
+<footer><div class="wrap">
+© 2026 楊震岳（Chris Yang）｜輔仁大學 跨領域學院「機器學習」115-1 學期作品集｜
+所有資料皆為公開或課程提供的資料集，不含個人可識別資料。程式與完整結果請見各單元的 GitHub repo。
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 與 GitHub 版本控制｜楊震岳 Machine Learning Portfolio</title>
+<meta name="description" content="楊震岳｜輔仁大學 機器學習課程作品集：分類、集成學習、類神經網路、CNN、時間序列。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">楊震岳<small>Machine Learning Portfolio</small></a>
+<nav class="nav" aria-label="主選單"><a href="../index.html">首頁</a><a href="../index.html#units" aria-current="page">單元作品</a><a href="../resume.html">電子履歷</a><a href="https://github.com/chrisyang-c">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">首頁</a> › <a href="../index.html#units">單元作品</a> › 單元作業</p>
+<div class="unit-head">
+<p class="eyebrow">2026/11/09｜單元作業</p>
+<h1>Git 與 GitHub 版本控制</h1>
+<p class="lead">用指令完成 commit、reset、push、clone、pull 的完整流程，建立之後所有作業的版本紀錄習慣。</p>
+<ul class="links"><li><a class="primary" href="https://github.com/chrisyang-c/git-tutorial">GitHub repo：git-tutorial</a></li><li><a href="https://github.com/chrisyang-c/git-tutorial#readme">步驟與截圖（README）</a></li><li><a href="https://github.com/chrisyang-c/git-tutorial/blob/main/index.html">index.html</a></li></ul>
+<nav class="toc" aria-label="本頁段落"><a href="#bg">1. 問題背景</a><a href="#method">2. 方法重點</a><a href="#record">3. 實作紀錄</a><a href="#result">4. 結果解讀</a><a href="#reflect">5. 反思修正</a></nav>
+</div>
+<section class="step" id="bg"><h2><span class="n">1</span>問題背景</h2><p>機器學習的作業常常要改很多次：換參數、修圖、補說明。如果只靠「最終版_v3_真的最終.R」這種檔名管理，很快就不知道哪個結果是哪一版程式跑出來的。
+這個單元要學的是用 Git 記錄每一次修改，並用 GitHub 讓別人（包括未來的自己和老師）看得到、拿得到。</p></section><section class="step" id="method"><h2><span class="n">2</span>方法重點</h2><ul>
+<li><strong>三個區域</strong>：工作目錄（正在改的檔案）→ 暫存區（<code>git add</code> 挑要記錄的變更）→ 儲存庫（<code>git commit</code> 留下一個版本）。</li>
+<li><strong>後悔藥</strong>：<code>git reset</code> 可以回到前一個 commit。</li>
+<li><strong>遠端協作</strong>：<code>git push</code> 上傳、<code>git clone</code> 在另一台電腦拿到整個專案、<code>git pull</code> 同步別處的修改。</li>
+</ul>
+<p>講義用 SourceTree 圖形介面示範，我改用 git 指令完成同樣的步驟，比較清楚每個動作實際做了什麼。</p></section><section class="step" id="record"><h2><span class="n">3</span>實作紀錄</h2><p>模擬「在學校寫 → 回家改 → 回學校同步」的情境，最後留下四個 commit：</p>
+<pre><code>* aa4cd0a 修改標題為 I love git.      ← 在「家裡」clone 後修改並 push
+* d29b3f9 新增 git logo 圖片
+* fa4b0e4 修改標題為 Hello World!!!
+* a9e0cf7 新增 index.html</code></pre>
+<ol>
+<li>建立本地儲存庫，第一次 commit</li>
+<li>修改內容、新增圖片檔，各自 commit</li>
+<li>用 <code>git reset</code> 撤銷一次 commit</li>
+<li>設定遠端並 push 到 GitHub</li>
+<li>在另一個資料夾 clone、修改、push（模擬在家）</li>
+<li>回到原本的資料夾 pull 同步（模擬回學校）</li>
+</ol><div class="figs"><figure><img src="../assets/img/git/02_reset.png" alt="reset：把最後一次 commit 撤銷，回到上一個版本。" loading="lazy"><figcaption>reset：把最後一次 commit 撤銷，回到上一個版本。</figcaption></figure><figure><img src="../assets/img/git/01_commit_history.jpg" alt="GitHub 上的最終 commit 歷程，四個版本都可以點開比較。" loading="lazy"><figcaption>GitHub 上的最終 commit 歷程，四個版本都可以點開比較。</figcaption></figure></div></section><section class="step" id="result"><h2><span class="n">4</span>結果解讀</h2><p>最後 GitHub 上的 <code>index.html</code> 是 <code>&lt;h1&gt;I love git.&lt;/h1&gt;</code> 加一張 logo，每一步修改都能在 commit 歷程裡看到差異（diff）。
+更重要的成果是後面的作業：期中之後的每一份作業我都放成獨立的 repo，程式、資料、結果和說明放在一起，任何人 clone 下來都能重跑。</p></section><section class="step" id="reflect"><h2><span class="n">5</span>反思修正</h2><ul>
+<li><strong>commit 訊息要寫「做了什麼」</strong>，不是「update」，回頭找版本時才看得懂。</li>
+<li><strong>不要把所有東西都 commit</strong>：之後的作業我都加了 <code>.gitignore</code>，排除 <code>.Rhistory</code>、暫存檔和太大的模型檔。</li>
+<li><strong>公開平台要注意資料</strong>：GitHub 是公開的，上傳前要確認沒有個資或密碼。</li>
+<li><strong>下一步</strong>：學會開分支（branch），讓實驗性的修改不影響可交出去的版本。</li>
+</ul></section>
+<nav class="pager" aria-label="上下一個單元"><a href="midterm-lda-svm.html">← 乳癌良性與惡性分類：LDA、QDA 與 SVM</a><a href="ensemble-learning.html">集成學習：隨機森林與 XGBoost 預測球員薪資 →</a></nav>
+</main>
+<footer><div class="wrap">
+© 2026 楊震岳（Chris Yang）｜輔仁大學 跨領域學院「機器學習」115-1 學期作品集｜
+所有資料皆為公開或課程提供的資料集，不含個人可識別資料。程式與完整結果請見各單元的 GitHub repo。
+</div></footer>
+</body>
+</html>

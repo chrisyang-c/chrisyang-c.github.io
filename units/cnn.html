@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNN 卷積神經網路：物品辨識、濾鏡設計與迷你訓練｜楊震岳 Machine Learning Portfolio</title>
+<meta name="description" content="楊震岳｜輔仁大學 機器學習課程作品集：分類、集成學習、類神經網路、CNN、時間序列。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">楊震岳<small>Machine Learning Portfolio</small></a>
+<nav class="nav" aria-label="主選單"><a href="../index.html">首頁</a><a href="../index.html#units" aria-current="page">單元作品</a><a href="../resume.html">電子履歷</a><a href="https://github.com/chrisyang-c">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">首頁</a> › <a href="../index.html#units">單元作品</a> › 單元作業</p>
+<div class="unit-head">
+<p class="eyebrow">2026/12/14｜單元作業</p>
+<h1>CNN 卷積神經網路：物品辨識、濾鏡設計與迷你訓練</h1>
+<p class="lead">先用現成的 MobileNetV2 辨識照片，再自己設計 3×3 濾鏡，最後親手訓練一個小 CNN 並做對照實驗。</p>
+<ul class="links"><li><a class="primary" href="https://github.com/chrisyang-c/CNN-Image-Recognition">GitHub repo：CNN-Image-Recognition</a></li><li><a href="https://github.com/chrisyang-c/CNN-Image-Recognition/blob/main/notebooks/01_CNN_%E6%97%A5%E5%B8%B8%E7%89%A9%E5%93%81%E8%BE%A8%E8%AD%98_%E5%B7%B2%E5%9F%B7%E8%A1%8C.ipynb">Notebook 1：物品辨識</a></li><li><a href="https://github.com/chrisyang-c/CNN-Image-Recognition/blob/main/notebooks/02_CNN_%E5%8B%95%E6%89%8B%E5%81%9A_%E6%BF%BE%E9%8F%A1%E8%88%87%E8%BF%B7%E4%BD%A0%E8%A8%93%E7%B7%B4_%E5%B7%B2%E5%9F%B7%E8%A1%8C.ipynb">Notebook 2：濾鏡與訓練</a></li><li><a href="https://github.com/chrisyang-c/CNN-Image-Recognition/blob/main/412383072_%E6%A5%8A%E9%9C%87%E5%B2%B3_CNN%E4%BD%9C%E6%A5%AD%E6%88%AA%E5%9C%96.pdf">截圖報告 PDF</a></li></ul>
+<nav class="toc" aria-label="本頁段落"><a href="#bg">1. 問題背景</a><a href="#method">2. 方法重點</a><a href="#record">3. 實作紀錄</a><a href="#result">4. 結果解讀</a><a href="#reflect">5. 反思修正</a></nav>
+</div>
+<section class="step" id="bg"><h2><span class="n">1</span>問題背景</h2><p>影像是一大堆像素數字，CNN 是怎麼從數字裡「看出」咖啡杯或鍵盤的？這個單元分兩部分：
+先當使用者，用別人訓練好的模型辨識照片，看它在哪裡會出錯；再當設計者，從最小的零件——3×3 濾鏡——開始理解 CNN 在做什麼。</p></section><section class="step" id="method"><h2><span class="n">2</span>方法重點</h2><ul>
+<li><strong>卷積濾鏡</strong>：一個 3×3 的數字格子在圖上滑動，算加權和。九個數字加起來接近 0 的在「找變化」（邊緣），接近 1 的會「保留原樣」（模糊、銳利）。</li>
+<li><strong>層層堆疊</strong>：第一層抓邊緣，後面的層把邊緣組合成形狀、再組合成物件。</li>
+<li><strong>遷移學習</strong>：MobileNetV2 已經用 ImageNet 1000 類訓練好，直接拿來辨識，看前三名猜測與信心。</li>
+</ul></section><section class="step" id="record"><h2><span class="n">3</span>實作紀錄</h2><ul>
+<li>辨識 5 張圖：內建的咖啡、貓，自己上傳的香蕉、鍵盤，以及一張故意變焦模糊的鍵盤。</li>
+<li>濾鏡任務卡 A–E：垂直線、水平線、模糊、銳利、自由發揮；我自己設計了 Sobel 垂直邊緣濾鏡 <code>[[-1,0,1],[-2,0,2],[-1,0,1]]</code>。</li>
+<li>用 Fashion-MNIST 訓練小 CNN：鞋子 vs. 包包、T 恤 vs. 襯衫；再做三個「一次只改一個設定」的實驗（固定亂數種子）。</li>
+</ul><div class="figs"><figure><img src="../assets/img/cnn/01_banana_keyboard.jpg" alt="上傳自己的照片：香蕉 93%、鍵盤 73%。" loading="lazy"><figcaption>上傳自己的照片：香蕉 93%、鍵盤 73%。</figcaption></figure><figure><img src="../assets/img/cnn/02_tricky.jpg" alt="刁鑽圖：變焦模糊的鍵盤被判成 sea_urchin（海膽），信心 42%。" loading="lazy"><figcaption>刁鑽圖：變焦模糊的鍵盤被判成 sea_urchin（海膽），信心 42%。</figcaption></figure></div></section><section class="step" id="result"><h2><span class="n">4</span>結果解讀</h2><div class="table-scroll"><table><thead><tr><th class="">設定</th><th class="num">鞋子 vs. 包包</th><th class="num">T 恤 vs. 襯衫</th></tr></thead><tbody><tr><td class="">基準（2000 張、3 輪、8 個濾鏡）</td><td class="num">99.8%</td><td class="num">82.5%</td></tr><tr><td class="">① 只給 200 張</td><td class="num">98.3%</td><td class="num">78.3%</td></tr><tr><td class="">② 訓練 10 輪</td><td class="num">99.8%</td><td class="num">85.0%</td></tr><tr><td class="">③ 第一層 32 個濾鏡</td><td class="num">99.8%</td><td class="num">83.7%</td></tr></tbody></table></div><p class="caption">每次只改一個設定的對照實驗（測試正確率）。</p><div class="figs"><figure><img src="../assets/img/cnn/04_training.jpg" alt="鞋子 vs. 包包：訓練前 49%（等於亂猜），訓練 3 輪後 100%。" loading="lazy"><figcaption>鞋子 vs. 包包：訓練前 49%（等於亂猜），訓練 3 輪後 100%。</figcaption></figure><figure><img src="../assets/img/cnn/03_learned_filters.jpg" alt="真實 CNN 第一層學出的 32 個濾鏡，很多長得像手工設計的邊緣濾鏡。" loading="lazy"><figcaption>真實 CNN 第一層學出的 32 個濾鏡，很多長得像手工設計的邊緣濾鏡。</figcaption></figure></div><ul>
+<li>清楚的日常物品，MobileNetV2 又快又準；畫面一變形，它會硬套一個最接近的類別，而且不見得表現出「不確定」。</li>
+<li>拿真實的鞋子照片考自己訓練的模型，結果判成「包包 100%」：訓練資料是去背、黑底的商品圖，和真實照片差太多。</li>
+<li>簡單的題目怎麼調都接近滿分；在難的 T 恤 vs. 襯衫上，<strong>資料變少的傷害最大</strong>（82.5% → 78.3%）。</li>
+</ul></section><section class="step" id="reflect"><h2><span class="n">5</span>反思修正</h2><ul>
+<li>CNN 不是魔法，就是一層層的小濾鏡；而且濾鏡是從例子裡學出來的。</li>
+<li>餵它什麼資料，它就變成什麼樣。問「這個 AI 準不準」問錯了，要問「它在哪個題目上準」。</li>
+<li><strong>AI 的信心不等於正確</strong>：42% 的海膽、100% 的包包，信心數字要搭配常識判斷。</li>
+<li><strong>下一步</strong>：加入資料擴增（旋轉、換背景），或用真實照片微調，看能不能改善跨情境的表現。</li>
+</ul></section>
+<nav class="pager" aria-label="上下一個單元"><a href="ann-diabetes.html">← 類神經網路：糖尿病病程預測，ANN vs. 線性迴歸</a><a href="timeseries-vs-rnn.html">傳統時間序列 vs. RNN：CO₂ 五年預測的公平對決 →</a></nav>
+</main>
+<footer><div class="wrap">
+© 2026 楊震岳（Chris Yang）｜輔仁大學 跨領域學院「機器學習」115-1 學期作品集｜
+所有資料皆為公開或課程提供的資料集，不含個人可識別資料。程式與完整結果請見各單元的 GitHub repo。
+</div></footer>
+</body>
+</html>

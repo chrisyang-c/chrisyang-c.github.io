@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>集成學習：隨機森林與 XGBoost 預測球員薪資｜楊震岳 Machine Learning Portfolio</title>
+<meta name="description" content="楊震岳｜輔仁大學 機器學習課程作品集：分類、集成學習、類神經網路、CNN、時間序列。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">楊震岳<small>Machine Learning Portfolio</small></a>
+<nav class="nav" aria-label="主選單"><a href="../index.html">首頁</a><a href="../index.html#units" aria-current="page">單元作品</a><a href="../resume.html">電子履歷</a><a href="https://github.com/chrisyang-c">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">首頁</a> › <a href="../index.html#units">單元作品</a> › 單元作業</p>
+<div class="unit-head">
+<p class="eyebrow">2026/11/23｜單元作業</p>
+<h1>集成學習：隨機森林與 XGBoost 預測球員薪資</h1>
+<p class="lead">用 263 位 MLB 球員的打擊數據預測年薪（取 log），比較單一決策樹、Bagging 與 Boosting。</p>
+<ul class="links"><li><a class="primary" href="https://github.com/chrisyang-c/Ensemble-Learning">GitHub repo：Ensemble-Learning</a></li><li><a href="https://github.com/chrisyang-c/Ensemble-Learning/blob/main/03_Ensemble_Baseball.R">作業程式 R</a></li><li><a href="https://github.com/chrisyang-c/Ensemble-Learning/blob/main/output/03_Ensemble_Baseball_log.txt">執行紀錄</a></li><li><a href="https://github.com/chrisyang-c/Ensemble-Learning/blob/main/output/Ensemble_Baseball_plots.pdf">圖表 PDF</a></li></ul>
+<nav class="toc" aria-label="本頁段落"><a href="#bg">1. 問題背景</a><a href="#method">2. 方法重點</a><a href="#record">3. 實作紀錄</a><a href="#result">4. 結果解讀</a><a href="#reflect">5. 反思修正</a></nav>
+</div>
+<section class="step" id="bg"><h2><span class="n">1</span>問題背景</h2><p>單一決策樹很好解釋，但很不穩定：資料稍微變一點，樹的長相就可能完全不同。集成學習的想法是「多棵樹一起投票」。
+這個單元用 Baseball 資料（263 位球員、1986 年與職業生涯的打擊、守備數據）預測 <code>Logsalary</code>（年薪取對數），
+看集成方法到底比一棵樹好多少。</p></section><section class="step" id="method"><h2><span class="n">2</span>方法重點</h2><ul>
+<li><strong>CART 迴歸樹</strong>：一路切分資料，葉節點取平均當預測。</li>
+<li><strong>隨機森林（Bagging）</strong>：每棵樹用自助抽樣的資料，而且每次切分只從隨機挑的 mtry 個變數裡選，讓樹彼此不同，平均後<strong>降低變異</strong>。</li>
+<li><strong>XGBoost（Boosting）</strong>：一棵一棵依序長，每棵樹專門修正前面的殘差，用小學習率一步步逼近，主要<strong>降低偏差</strong>。</li>
+</ul></section><section class="step" id="record"><h2><span class="n">3</span>實作紀錄</h2><ul>
+<li>切分：<code>set.seed(123)</code>，80% 訓練（210 筆）、20% 測試（53 筆）。</li>
+<li>隨機森林：<code>ntree = 500</code>、<code>mtry = floor(p/3) = 7</code>、<code>nodesize = 5</code>；另外畫出 mtry = 1…22 對 OOB MSE 的影響。</li>
+<li>XGBoost：<code>max_depth = 3</code>、<code>eta = 0.05</code>、<code>subsample = 0.8</code>、<code>colsample_bytree = 0.8</code>，用訓練集上的 <code>xgb.cv</code> 決定樹的數量。</li>
+<li>同時跑了課堂範例：Iris 分類、Boston Housing 迴歸、mtry 與 max_depth 的影響。</li>
+</ul><div class="figs"><figure><img src="../assets/img/ensemble/01_tree.png" alt="單一迴歸樹：第一刀就切在職業生涯打數 Batcr。" loading="lazy"><figcaption>單一迴歸樹：第一刀就切在職業生涯打數 Batcr。</figcaption></figure><figure><img src="../assets/img/ensemble/03_mtry.png" alt="mtry 對隨機森林 OOB MSE 的影響：太少或太多都不好。" loading="lazy"><figcaption>mtry 對隨機森林 OOB MSE 的影響：太少或太多都不好。</figcaption></figure></div></section><section class="step" id="result"><h2><span class="n">4</span>結果解讀</h2><div class="table-scroll"><table><thead><tr><th class="">模型</th><th class="num">MSE</th><th class="num">RMSE</th><th class="num">R²</th></tr></thead><tbody><tr><td class="">Regression Tree (CART)</td><td class="num">0.2325</td><td class="num">0.4822</td><td class="num">0.7007</td></tr><tr class="best"><td class="">Random Forest (Bagging)</td><td class="num">0.1778</td><td class="num">0.4217</td><td class="num">0.7711</td></tr><tr><td class="">XGBoost (Boosting)</td><td class="num">0.1827</td><td class="num">0.4274</td><td class="num">0.7648</td></tr></tbody></table></div><p class="caption">53 筆測試集。資料來源：<code>output/model_comparison.csv</code>。</p><div class="figs"><figure><img src="../assets/img/ensemble/02_rf_importance.png" alt="隨機森林的變數重要度。" loading="lazy"><figcaption>隨機森林的變數重要度。</figcaption></figure><figure><img src="../assets/img/ensemble/04_obs_vs_pred.png" alt="三個模型的實際 vs. 預測：集成方法的點更貼近對角線。" loading="lazy"><figcaption>三個模型的實際 vs. 預測：集成方法的點更貼近對角線。</figcaption></figure></div><p>隨機森林和 XGBoost 的表現接近，都明顯勝過單一樹。三個模型都認為最重要的是<strong>職業生涯累積表現</strong>（Hitcr、Batcr、Runcr、Rbcr），
+1986 單季數據的影響小很多——薪水反映的是長期資歷，不是一年的表現。</p></section><section class="step" id="reflect"><h2><span class="n">5</span>反思修正</h2><ul>
+<li><strong>Bagging 和 Boosting 解決的問題不同</strong>：一個降變異、一個降偏差，不是「誰比較強」。</li>
+<li><strong>調參要在訓練集內做</strong>：XGBoost 的樹數量用交叉驗證決定，而不是看測試集表現挑。</li>
+<li><strong>限制</strong>：測試集只有 53 筆，RF 和 XGBoost 的差距（RMSE 0.006）很可能只是切分造成的。</li>
+<li><strong>下一步</strong>：用多次隨機切分或重複交叉驗證比較，才能說哪個方法比較穩。</li>
+</ul></section>
+<nav class="pager" aria-label="上下一個單元"><a href="git-github.html">← Git 與 GitHub 版本控制</a><a href="ann-diabetes.html">類神經網路：糖尿病病程預測，ANN vs. 線性迴歸 →</a></nav>
+</main>
+<footer><div class="wrap">
+© 2026 楊震岳（Chris Yang）｜輔仁大學 跨領域學院「機器學習」115-1 學期作品集｜
+所有資料皆為公開或課程提供的資料集，不含個人可識別資料。程式與完整結果請見各單元的 GitHub repo。
+</div></footer>
+</body>
+</html>

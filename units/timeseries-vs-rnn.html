@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>傳統時間序列 vs. RNN：CO₂ 五年預測的公平對決｜楊震岳 Machine Learning Portfolio</title>
+<meta name="description" content="楊震岳｜輔仁大學 機器學習課程作品集：分類、集成學習、類神經網路、CNN、時間序列。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">楊震岳<small>Machine Learning Portfolio</small></a>
+<nav class="nav" aria-label="主選單"><a href="../index.html">首頁</a><a href="../index.html#units" aria-current="page">單元作品</a><a href="../resume.html">電子履歷</a><a href="https://github.com/chrisyang-c">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">首頁</a> › <a href="../index.html#units">單元作品</a> › 單元作業</p>
+<div class="unit-head">
+<p class="eyebrow">2026/12/21｜單元作業</p>
+<h1>傳統時間序列 vs. RNN：CO₂ 五年預測的公平對決</h1>
+<p class="lead">同一份資料、同一個 60 個月測試期，比較三種基準、SARIMA 與 LSTM。</p>
+<ul class="links"><li><a class="primary" href="https://github.com/chrisyang-c/TimeSeries-vs-RNN">GitHub repo：TimeSeries-vs-RNN</a></li><li><a href="https://github.com/chrisyang-c/TimeSeries-vs-RNN/blob/main/W15_412383072_%E6%A5%8A%E9%9C%87%E5%B2%B3.ipynb">完整 Notebook</a></li><li><a href="https://github.com/chrisyang-c/TimeSeries-vs-RNN/blob/main/W15_412383072_%E6%A5%8A%E9%9C%87%E5%B2%B3.pdf">Colab 截圖 PDF</a></li></ul>
+<nav class="toc" aria-label="本頁段落"><a href="#bg">1. 問題背景</a><a href="#method">2. 方法重點</a><a href="#record">3. 實作紀錄</a><a href="#result">4. 結果解讀</a><a href="#reflect">5. 反思修正</a></nav>
+</div>
+<section class="step" id="bg"><h2><span class="n">1</span>問題背景</h2><p>深度學習一定比傳統方法好嗎？這個單元用夏威夷 Mauna Loa 觀測站的大氣 CO₂ 濃度（1958–2001，取月平均，共 526 個月）做一次公平的比較：
+同一份資料、同一個測試期（最後 60 個月），讓簡單基準、傳統的 SARIMA 和 LSTM 一起比。</p></section><section class="step" id="method"><h2><span class="n">2</span>方法重點</h2><ul>
+<li><strong>分解與定態</strong>：STL 把序列拆成趨勢＋季節＋殘差；ADF 與 KPSS 兩個檢定交叉確認，決定一般差分 d = 1、季節差分 D = 1。</li>
+<li><strong>三種基準</strong>：天真（等於最後一個值）、季節天真（等於去年同月）、漂移（直線延伸）。</li>
+<li><strong>SARIMA</strong>：固定 d = 1、D = 1、s = 12，在 18 個候選中<strong>只用訓練集的 AIC</strong> 選出 (1,1,1)(0,1,1)₁₂，再檢查殘差是不是白噪音（Ljung–Box）。</li>
+<li><strong>LSTM</strong>：先一次差分、只用訓練期標準化，用過去 24 個月預測下個月的變化量，再遞迴預測 60 步、累加回 ppm。</li>
+</ul></section><section class="step" id="record"><h2><span class="n">3</span>實作紀錄</h2><ul>
+<li>訓練 1958-03～1996-12（466 筆），測試 1997-01～2001-12（60 筆）。</li>
+<li>LSTM：32 個單元、Adam 1e-3、EarlyStopping（patience 15），訓練期最後 48 個月當驗證集。</li>
+<li>指標：RMSE、MAE、MAPE、MASE（以訓練集上的季節天真誤差為分母，&lt; 1 代表勝過季節天真）。</li>
+<li>進階：一步預測（每月拿到新資料就更新）vs. 多步預測；SARIMA 與 LSTM 的等權重組合預測。</li>
+<li>環境：Google Colab、statsmodels 0.15.0、TensorFlow 2.22。</li>
+</ul><div class="figs"><figure><img src="../assets/img/timeseries/01_co2.png" alt="月平均 CO₂：長期上升趨勢＋固定 12 個月季節。" loading="lazy"><figcaption>月平均 CO₂：長期上升趨勢＋固定 12 個月季節。</figcaption></figure><figure><img src="../assets/img/timeseries/02_stl.png" alt="STL 分解：趨勢、季節、殘差。" loading="lazy"><figcaption>STL 分解：趨勢、季節、殘差。</figcaption></figure></div></section><section class="step" id="result"><h2><span class="n">4</span>結果解讀</h2><div class="table-scroll"><table><thead><tr><th class="">模型</th><th class="num">RMSE</th><th class="num">MAE</th><th class="num">MAPE (%)</th><th class="num">MASE</th></tr></thead><tbody><tr class="best"><td class="">SARIMA(1,1,1)(0,1,1)₁₂</td><td class="num">0.945</td><td class="num">0.850</td><td class="num">0.231</td><td class="num">0.678</td></tr><tr><td class="">LSTM（遞迴）</td><td class="num">1.731</td><td class="num">1.558</td><td class="num">0.423</td><td class="num">1.244</td></tr><tr><td class="">Drift</td><td class="num">3.208</td><td class="num">2.698</td><td class="num">0.731</td><td class="num">2.154</td></tr><tr><td class="">Seasonal naive</td><td class="num">5.727</td><td class="num">5.159</td><td class="num">1.399</td><td class="num">4.119</td></tr><tr><td class="">Naive</td><td class="num">6.188</td><td class="num">5.504</td><td class="num">1.491</td><td class="num">4.394</td></tr></tbody></table></div><p class="caption">測試期 60 個月，依 RMSE 排序（ppm）。</p><figure><img src="../assets/img/timeseries/04_compare.png" alt="同一個測試期的 60 個月預測：SARIMA 幾乎貼著實際值，LSTM 越往後偏差越大。" loading="lazy"><figcaption>同一個測試期的 60 個月預測：SARIMA 幾乎貼著實際值，LSTM 越往後偏差越大。</figcaption></figure><div class="table-scroll"><table><thead><tr><th class=""></th><th class="num">多步（60 個月）</th><th class="num">一步（每月更新）</th></tr></thead><tbody><tr><td class="">SARIMA</td><td class="num">0.945</td><td class="num">0.307</td></tr><tr><td class="">LSTM</td><td class="num">1.731</td><td class="num">0.354</td></tr></tbody></table></div><p class="caption">RMSE 比較。SARIMA 與 LSTM 等權重平均的組合預測 RMSE = 1.313，沒有比單用 SARIMA 好。</p><p>SARIMA 的 MASE 是 0.678，誤差大約是季節天真預測的 6.8 成。LSTM 的問題在遞迴：每一步的小誤差被當成下一步的輸入，60 步下來越疊越大；
+改成每個月用真實資料預測下一個月後，兩者差距就小很多（0.307 vs. 0.354）。</p></section><section class="step" id="reflect"><h2><span class="n">5</span>反思修正</h2><ul>
+<li><strong>資料長怎樣決定誰贏</strong>：CO₂ 是規律的線性趨勢＋固定季節，剛好是 SARIMA 的模型結構；LSTM 實際可訓練的樣本只有 393 筆，太少了。第十二週的血糖資料變化快、有突發起伏，那時 RNN 就勝過了基準。</li>
+<li><strong>AIC 最小不保證測試最好</strong>：AIC 第二名的模型測試 RMSE 也只差一點；選模只能看訓練集，測試集要留到最後。</li>
+<li><strong>限制</strong>：只有一個測試期。講義的例子是改成最後 24 個月並加入 LSTM 時，結論會反過來（LSTM 0.293、SARIMA 0.429），所以結論只對這個設定成立。</li>
+<li><strong>下一步</strong>：用滾動起點（rolling origin）多做幾個測試期，比單一切分更可靠。</li>
+</ul></section>
+<nav class="pager" aria-label="上下一個單元"><a href="cnn.html">← CNN 卷積神經網路：物品辨識、濾鏡設計與迷你訓練</a><a href="../index.html#units">回到單元列表 →</a></nav>
+</main>
+<footer><div class="wrap">
+© 2026 楊震岳（Chris Yang）｜輔仁大學 跨領域學院「機器學習」115-1 學期作品集｜
+所有資料皆為公開或課程提供的資料集，不含個人可識別資料。程式與完整結果請見各單元的 GitHub repo。
+</div></footer>
+</body>
+</html>

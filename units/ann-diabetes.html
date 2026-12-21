@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>類神經網路：糖尿病病程預測，ANN vs. 線性迴歸｜楊震岳 Machine Learning Portfolio</title>
+<meta name="description" content="楊震岳｜輔仁大學 機器學習課程作品集：分類、集成學習、類神經網路、CNN、時間序列。">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="../index.html">楊震岳<small>Machine Learning Portfolio</small></a>
+<nav class="nav" aria-label="主選單"><a href="../index.html">首頁</a><a href="../index.html#units" aria-current="page">單元作品</a><a href="../resume.html">電子履歷</a><a href="https://github.com/chrisyang-c">GitHub</a></nav>
+</div></header>
+<main class="wrap">
+<p class="crumb"><a href="../index.html">首頁</a> › <a href="../index.html#units">單元作品</a> › 單元作業</p>
+<div class="unit-head">
+<p class="eyebrow">2026/11/23｜單元作業</p>
+<h1>類神經網路：糖尿病病程預測，ANN vs. 線性迴歸</h1>
+<p class="lead">442 位個案、10 個變數，用 Train / Validation / Test 三段切分，公平比較 ANN 與線性迴歸。</p>
+<ul class="links"><li><a class="primary" href="https://github.com/chrisyang-c/ANN-Diabetes-Progression">GitHub repo：ANN-Diabetes-Progression</a></li><li><a href="https://github.com/chrisyang-c/ANN-Diabetes-Progression/blob/main/01_analysis_LM_ANN.R">作業程式 R</a></li><li><a href="https://github.com/chrisyang-c/ANN-Diabetes-Progression/tree/main/results">結果資料夾</a></li><li><a href="https://github.com/chrisyang-c/ANN-Diabetes-Progression/blob/main/results/analysis_report.txt">完整文字輸出</a></li></ul>
+<nav class="toc" aria-label="本頁段落"><a href="#bg">1. 問題背景</a><a href="#method">2. 方法重點</a><a href="#record">3. 實作紀錄</a><a href="#result">4. 結果解讀</a><a href="#reflect">5. 反思修正</a></nav>
+</div>
+<section class="step" id="bg"><h2><span class="n">1</span>問題背景</h2><p>類神經網路常被當成「比較厲害」的模型，但它真的在每一份資料上都比較好嗎？
+這個單元用糖尿病資料（442 位個案、年齡、性別、BMI、血壓與 6 項血液指標）預測一年後的病程進展指標（約 25–346），
+把線性迴歸當基準，看單隱藏層 ANN 能不能勝過它。</p></section><section class="step" id="method"><h2><span class="n">2</span>方法重點</h2><ul>
+<li><strong>單隱藏層 ANN</strong>（<code>nnet</code>）：輸入 → 隱藏層（size 個神經元）→ 輸出，<code>linout = TRUE</code> 做迴歸，<code>decay = 0.01</code> 權重衰減抑制過度配適。</li>
+<li><strong>三段切分</strong>：Train 估計權重、Validation 只用來挑 size、Test 最後只評估一次。</li>
+<li><strong>標準化只用訓練資料</strong>：連續 X 與 Y 的平均數、標準差都從訓練集算，<code>sex</code> 轉成 0/1 不標準化。</li>
+</ul></section><section class="step" id="record"><h2><span class="n">3</span>實作紀錄</h2><ul>
+<li>切分：<code>seed = 20261123</code>，Train 60% / Validation 20%（88 筆）/ Test 20%（89 筆）。</li>
+<li>候選 ANN：size = 3、6、10，<code>maxit = 900</code>；以 Validation RMSE 選出 size = 3。</li>
+<li>選定後把 Train + Validation 合併重新擬合，再用 Test 評估一次。</li>
+<li>附錄：用 30 組亂數種子重跑整個流程，檢查結論穩不穩。</li>
+</ul><div class="figs"><figure><img src="../assets/img/ann/01_eda_y_and_bmi.png" alt="探索：病程進展指標的分布，以及和 BMI 的關係（接近線性）。" loading="lazy"><figcaption>探索：病程進展指標的分布，以及和 BMI 的關係（接近線性）。</figcaption></figure></div></section><section class="step" id="result"><h2><span class="n">4</span>結果解讀</h2><div class="table-scroll"><table><thead><tr><th class="">模型</th><th class="num">Train RMSE</th><th class="num">Val. RMSE</th><th class="num">Val. R²</th></tr></thead><tbody><tr><td class="">Linear Regression（基準）</td><td class="num">53.25</td><td class="num">56.43</td><td class="num">0.478</td></tr><tr class="best"><td class="">ANN-3（選定）</td><td class="num">46.30</td><td class="num">60.29</td><td class="num">0.405</td></tr><tr><td class="">ANN-6</td><td class="num">39.78</td><td class="num">71.04</td><td class="num">0.173</td></tr><tr><td class="">ANN-10</td><td class="num">30.67</td><td class="num">95.09</td><td class="num">−0.481</td></tr></tbody></table></div><p class="caption">Validation 選模（n = 88）。size 越大，訓練誤差越小、驗證誤差越大。</p><div class="table-scroll"><table><thead><tr><th class="">模型</th><th class="num">Test RMSE</th><th class="num">Test MAE</th><th class="num">Test R²</th></tr></thead><tbody><tr class="best"><td class="">Linear Regression</td><td class="num">53.15</td><td class="num">42.30</td><td class="num">0.504</td></tr><tr><td class="">ANN-3</td><td class="num">62.09</td><td class="num">48.29</td><td class="num">0.323</td></tr></tbody></table></div><p class="caption">Test 最終比較（n = 89）。</p><div class="figs"><figure><img src="../assets/img/ann/07_observed_vs_predicted.png" alt="Test 集的實際 vs. 預測。" loading="lazy"><figcaption>Test 集的實際 vs. 預測。</figcaption></figure><figure><img src="../assets/img/ann/08_residual_vs_fitted.png" alt="殘差 vs. 配適值。" loading="lazy"><figcaption>殘差 vs. 配適值。</figcaption></figure></div><p>線性迴歸在 Test 上 RMSE 53.15、R² 0.504，ANN-3 則是 62.09、0.323。
+30 次重複切分中，28 次都選出 size = 3，但 ANN 只有 2 次在 Test 上贏過線性迴歸（Test RMSE 中位數 55.1 vs. 58.5），所以這不是單次切分的巧合。</p></section><section class="step" id="reflect"><h2><span class="n">5</span>反思修正</h2><ul>
+<li><strong>模型越複雜不一定越好</strong>：主要變數和 Y 的關係接近線性、樣本又小，ANN 多出來的彈性只學到了雜訊。</li>
+<li><strong>過度配適看得見</strong>：ANN-10 的 Train RMSE 最低（30.67），Validation 卻最差（95.09），這張選模表就是最好的例子。</li>
+<li><strong>穩健性檢查很值得</strong>：只看一次切分可能被運氣影響，重複 30 次後結論更有說服力。</li>
+<li>本分析僅供統計學習練習，不可用於臨床診斷或醫療決策。</li>
+</ul></section>
+<nav class="pager" aria-label="上下一個單元"><a href="ensemble-learning.html">← 集成學習：隨機森林與 XGBoost 預測球員薪資</a><a href="cnn.html">CNN 卷積神經網路：物品辨識、濾鏡設計與迷你訓練 →</a></nav>
+</main>
+<footer><div class="wrap">
+© 2026 楊震岳（Chris Yang）｜輔仁大學 跨領域學院「機器學習」115-1 學期作品集｜
+所有資料皆為公開或課程提供的資料集，不含個人可識別資料。程式與完整結果請見各單元的 GitHub repo。
+</div></footer>
+</body>
+</html>
