@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末口頭報告｜楊震岳 Machine Learning Portfolio</title>
+<style>
+  :root { --ink:#1c2530; --muted:#5b6673; --accent:#1f5f8b; --soft:#e8f0f6; --line:#e3e6ea; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:#10161d; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; color:var(--ink); }
+  .deck { height:100%; display:flex; align-items:center; justify-content:center; }
+  .slide {
+    display:none; width:min(96vw, calc(96vh * 16 / 9)); aspect-ratio:16/9; background:#fafaf8;
+    border-radius:10px; padding:4.2% 5.5%; position:relative; overflow:hidden;
+    font-size:clamp(12px, 1.9vw, 30px); line-height:1.55;
+  }
+  .slide.on { display:flex; flex-direction:column; }
+  .slide h1 { font-size:2.1em; line-height:1.25; margin:0 0 .4em; }
+  .slide h2 { font-size:1.45em; margin:0 0 .6em; color:var(--ink); }
+  .eyebrow { color:var(--accent); font-weight:700; letter-spacing:.08em; font-size:.62em; margin:0 0 .5em; text-transform:uppercase; }
+  .lead { color:var(--muted); font-size:.95em; margin:0; }
+  ul { margin:.2em 0; padding-left:1.1em; } li { margin:.22em 0; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:4%; flex:1; min-height:0; align-items:center; }
+  .cols img { width:100%; max-height:100%; object-fit:contain; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:2.5%; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:8px; padding:.6em .8em; font-size:.78em; }
+  .box b { color:var(--accent); display:block; margin-bottom:.2em; }
+  .big { font-size:2.4em; font-weight:700; color:var(--accent); line-height:1.1; }
+  table { border-collapse:collapse; font-size:.72em; width:100%; }
+  th, td { border-bottom:1px solid var(--line); padding:.28em .5em; text-align:right; }
+  th:first-child, td:first-child { text-align:left; }
+  th { background:#f1f3f5; }
+  tr.hl td { background:#eef6f0; font-weight:700; }
+  .foot { position:absolute; left:5.5%; right:5.5%; bottom:3%; display:flex; justify-content:space-between; font-size:.5em; color:var(--muted); }
+  .url { font-family:"SF Mono",Menlo,monospace; color:var(--accent); }
+  .hint { position:fixed; bottom:10px; right:14px; color:#8a96a3; font-size:12px; }
+  @media print {
+    html, body { background:#fff; height:auto; }
+    .deck { display:block; }
+    .slide { display:flex !important; flex-direction:column; width:100%; break-after:page; border-radius:0; font-size:20px; }
+    .hint { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+
+<section class="slide">
+  <p class="eyebrow">機器學習 DTG0013027｜期末口頭報告｜2026/12/28</p>
+  <h1>從資料、模型、驗證<br>到一個可以被檢查的作品集</h1>
+  <p class="lead">企業管理學系 大四　楊震岳</p>
+  <p style="margin-top:auto"><span class="url">chrisyang-c.github.io</span></p>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">作品集網站</p>
+  <h2>每個單元一頁，用同一個五段結構</h2>
+  <div class="cols">
+    <div>
+      <ol>
+        <li>問題背景：要預測什麼、錯誤的代價</li>
+        <li>方法重點：模型假設與流程</li>
+        <li>實作紀錄：切分、參數、環境</li>
+        <li>結果解讀：表格、圖、和基準比</li>
+        <li>反思修正：限制與下一步</li>
+      </ol>
+      <p class="lead" style="font-size:.75em">每頁都連到 GitHub repo：程式、資料、完整輸出，clone 下來就能重跑。</p>
+    </div>
+    <img src="assets/img/midterm/03_model_comparison.png" alt="期中作業的模型比較圖">
+  </div>
+  <div class="foot"><span>chrisyang-c.github.io</span><span>2</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">學期地圖</p>
+  <h2>六個作品</h2>
+  <div class="grid3">
+    <div class="box"><b>10/20 期中｜LDA、QDA、SVM</b>乳癌良惡性分類，看漏判與誤報</div>
+    <div class="box"><b>11/09｜Git 與 GitHub</b>commit、reset、push、clone、pull</div>
+    <div class="box"><b>11/23｜集成學習</b>CART vs. 隨機森林 vs. XGBoost</div>
+    <div class="box"><b>11/23｜類神經網路</b>糖尿病病程：ANN vs. 線性迴歸</div>
+    <div class="box"><b>12/14｜CNN</b>物品辨識、自己設計濾鏡、迷你訓練</div>
+    <div class="box"><b>12/21｜時間序列 vs. RNN</b>CO₂ 預測：SARIMA vs. LSTM</div>
+  </div>
+  <p class="lead" style="margin-top:.8em;font-size:.8em">R × 4、Python（Colab）× 2，全部公開在 GitHub。</p>
+  <div class="foot"><span>chrisyang-c.github.io</span><span>3</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">代表作品 1｜期中</p>
+  <h2>四個模型正確率都是 98.26%，但錯法不一樣</h2>
+  <div class="cols">
+    <table>
+      <tr><th>模型</th><th>Sensitivity</th><th>漏判</th><th>誤報</th></tr>
+      <tr><td>LDA</td><td>95.35%</td><td>2</td><td>0</td></tr>
+      <tr class="hl"><td>QDA</td><td>97.67%</td><td>1</td><td>1</td></tr>
+      <tr class="hl"><td>Linear SVM</td><td>97.67%</td><td>1</td><td>1</td></tr>
+      <tr><td>RBF-SVM</td><td>95.35%</td><td>2</td><td>0</td></tr>
+    </table>
+    <ul style="font-size:.8em">
+      <li>惡性設為陽性：漏判惡性的代價比誤報高</li>
+      <li>先切分，再用訓練集估 PCA，避免資料洩漏</li>
+      <li>但只差 1 筆惡性樣本（43 筆中），不能說誰比較好</li>
+    </ul>
+  </div>
+  <div class="foot"><span>units/midterm-lda-svm.html</span><span>4</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">代表作品 2｜時間序列</p>
+  <h2>深度學習一定比較好嗎？</h2>
+  <div class="cols" style="grid-template-columns:1.5fr 1fr">
+    <img src="assets/img/timeseries/04_compare.png" alt="SARIMA 與 LSTM 的 60 個月預測比較">
+    <div>
+      <table>
+        <tr><th>同一個 60 個月測試期</th><th>RMSE</th><th>MASE</th></tr>
+        <tr class="hl"><td>SARIMA</td><td>0.945</td><td>0.678</td></tr>
+        <tr><td>LSTM</td><td>1.731</td><td>1.244</td></tr>
+        <tr><td>季節天真</td><td>5.727</td><td>4.119</td></tr>
+      </table>
+      <ul style="font-size:.75em;margin-top:.5em">
+        <li>規律趨勢＋固定季節＝SARIMA 的主場</li>
+        <li>LSTM 遞迴 60 步，誤差越疊越大</li>
+        <li>改成每月更新：0.307 vs. 0.354</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>units/timeseries-vs-rnn.html</span><span>5</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">貫穿整學期</p>
+  <h2>我學到的三件事</h2>
+  <div class="grid3" style="flex:1;align-content:center">
+    <div class="box"><b>先建基準</b>線性迴歸贏了 ANN（Test RMSE 53.15 vs. 62.09）；SARIMA 贏了 LSTM。沒有基準，就不知道複雜模型好了多少。</div>
+    <div class="box"><b>測試集只用一次</b>前處理、選模、調參都在訓練或驗證資料上做。ANN 的選模表：size 越大，訓練誤差越小、驗證誤差越大。</div>
+    <div class="box"><b>一個數字不夠</b>相同正確率、不同錯誤型態；CNN 對真實鞋子照片說「包包 100%」。信心不等於正確。</div>
+  </div>
+  <div class="foot"><span>chrisyang-c.github.io</span><span>6</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">誠實的限制</p>
+  <h2>還沒做好的地方與下一步</h2>
+  <ul>
+    <li>多數作業只做一次切分，模型差距可能來自運氣 → 用重複切分或滾動起點驗證（ANN 已做 30 次）</li>
+    <li>SVM、XGBoost 多數參數沿用範例 → 在訓練集內用交叉驗證調參</li>
+    <li>CNN 只在商品圖上可靠 → 資料擴增、用真實照片微調</li>
+    <li>作品集要持續更新：之後的課和專題也放進同一個網站</li>
+  </ul>
+  <div class="foot"><span>chrisyang-c.github.io</span><span>7</span></div>
+</section>
+
+<section class="slide">
+  <p class="eyebrow">謝謝</p>
+  <h1>問題與討論</h1>
+  <p class="big url" style="font-size:1.5em">chrisyang-c.github.io</p>
+  <p class="lead" style="margin-top:.6em">作品集　｜　電子履歷　｜　每個單元的 GitHub repo</p>
+</section>
+
+</div>
+<p class="hint">← → 換頁｜F 全螢幕</p>
+<script>
+  const s = [...document.querySelectorAll('.slide')];
+  let i = Math.max(0, Math.min(s.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+  const show = n => { i = Math.max(0, Math.min(s.length - 1, n)); s.forEach((el, k) => el.classList.toggle('on', k === i)); history.replaceState(null, '', '#' + (i + 1)); };
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(i + 1); }
+    if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(i - 1); }
+    if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('a')) show(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  addEventListener('hashchange', () => { const n = (parseInt(location.hash.slice(1)) || 1) - 1; if (n !== i) show(n); });
+  show(i);
+</script>
+</body>
+</html>
